@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ytninza is a free desktop app for downloading YouTube channels, playlists, individual videos, and audio for authorized offline use.">
+  <meta name="theme-color" content="#25262a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ytninza — YouTube downloads for offline use">
+  <meta property="og:description" content="Download authorized YouTube channels, playlists, individual videos, and audio on macOS and Windows.">
+  <meta property="og:url" content="https://sunpark20.github.io/YT-Chita/">
+  <link rel="canonical" href="https://sunpark20.github.io/YT-Chita/">
+  <title>ytninza — YouTube downloads for offline use</title>
+  <link rel="icon" type="image/png" href="./assets/ytninza-icon.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #1e1f22;
+      --surface: #292a2e;
+      --surface-raised: #323338;
+      --border: #424348;
+      --text: #f3f0eb;
+      --muted: #b0ada8;
+      --quiet: #85827e;
+      --accent: #cf8558;
+      --accent-strong: #e59a68;
+      --accent-soft: rgba(207, 133, 88, 0.13);
+      --max: 1120px;
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 78% 8%, rgba(207, 133, 88, 0.11), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.14; letter-spacing: -0.025em; }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -5rem;
+      z-index: 100;
+      padding: 0.7rem 1rem;
+      border-radius: 0.5rem;
+      background: var(--text);
+      color: var(--bg);
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(30, 31, 34, 0.88);
+      backdrop-filter: blur(18px);
+    }
+    .header-inner {
+      width: min(calc(100% - 2rem), var(--max));
+      min-height: 68px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      font-size: 1.12rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+    .brand img { width: 38px; height: 38px; border-radius: 11px; }
+    nav { display: flex; gap: 1.25rem; }
+    nav a {
+      color: var(--muted);
+      font-size: 0.87rem;
+      text-decoration: none;
+    }
+    nav a:hover, nav a:focus-visible { color: var(--text); }
+    .language-select {
+      min-height: 36px;
+      padding: 0.35rem 1.9rem 0.35rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface) no-repeat right 0.6rem center;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    main { overflow: hidden; }
+    .section {
+      width: min(calc(100% - 2rem), var(--max));
+      margin: 0 auto;
+      padding: 5.5rem 0;
+    }
+    .hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+    }
+    .hero > div { max-width: 850px; }
+    .eyebrow {
+      margin-bottom: 1.1rem;
+      color: var(--accent-strong);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 720px;
+      margin-bottom: 1.25rem;
+      font-size: clamp(3rem, 7vw, 5.7rem);
+      font-weight: 820;
+    }
+    .hero-copy {
+      max-width: 640px;
+      margin-bottom: 1.8rem;
+      color: var(--muted);
+      font-size: clamp(1.08rem, 2vw, 1.3rem);
+    }
+    .platforms { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 2rem; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0.38rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 650;
+    }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; }
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.15rem;
+      border: 1px solid var(--accent);
+      border-radius: 13px;
+      background: var(--accent);
+      color: #211d1a;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 150ms ease, background 150ms ease;
+    }
+    .button:hover, .button:focus-visible { transform: translateY(-2px); background: var(--accent-strong); }
+    .free-note { color: var(--quiet); font-size: 0.83rem; }
+
+    .section-heading { max-width: 720px; margin-bottom: 2.5rem; }
+    h2 { margin-bottom: 0.85rem; font-size: clamp(2rem, 4vw, 3.1rem); }
+    .section-heading p { color: var(--muted); font-size: 1.08rem; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      min-height: 220px;
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, var(--surface-raised), var(--surface));
+    }
+    .card-number {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 2rem;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .card h3 { margin-bottom: 0.6rem; font-size: 1.12rem; }
+    .card p { margin-bottom: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .screenshots { background: #18191c; border-block: 1px solid rgba(255, 255, 255, 0.05); }
+    .screenshots .section { width: min(calc(100% - 2rem), 1240px); }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      align-items: start;
+    }
+    figure {
+      margin: 0;
+      padding: 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      background: #0f1012;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.22);
+    }
+    figure img { width: 100%; height: auto; border-radius: 17px; }
+    figcaption { padding: 0.85rem 0.45rem 0.3rem; color: var(--quiet); font-size: 0.82rem; }
+
+    .price-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      padding: clamp(1.5rem, 5vw, 3.2rem);
+      border: 1px solid rgba(207, 133, 88, 0.5);
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--accent-soft), rgba(255, 255, 255, 0.025));
+    }
+    .price-box h2 { margin-bottom: 0.55rem; }
+    .price-box p { max-width: 680px; margin-bottom: 0; color: var(--muted); }
+    .price {
+      color: var(--accent-strong);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 850;
+      letter-spacing: -0.05em;
+    }
+
+    .responsible {
+      padding: clamp(1.5rem, 5vw, 3rem);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      background: var(--surface);
+    }
+    .responsible h2 { font-size: clamp(1.75rem, 4vw, 2.6rem); }
+    .responsible .lead { color: var(--text); font-size: 1.15rem; font-weight: 720; }
+    .responsible p:last-child { margin-bottom: 0; color: var(--muted); }
+
+    .legal {
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 86px;
+    }
+    .legal + .legal { margin-top: 4rem; }
+    .legal h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    .effective { margin-bottom: 1.8rem; color: var(--quiet); font-size: 0.82rem; }
+    .legal h3 { margin: 1.75rem 0 0.5rem; font-size: 1.05rem; }
+    .legal p, .legal li { color: var(--muted); }
+    .legal ul { padding-left: 1.3rem; }
+    .legal strong { color: var(--text); }
+    .contact-link { color: var(--accent-strong); text-underline-offset: 0.2em; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: #191a1d;
+    }
+    .footer-inner {
+      width: min(calc(100% - 2rem), var(--max));
+      margin: 0 auto;
+      padding: 2.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      color: var(--quiet);
+      font-size: 0.82rem;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .footer-links a { text-underline-offset: 0.2em; }
+
+    :focus-visible { outline: 3px solid rgba(229, 154, 104, 0.7); outline-offset: 3px; }
+
+    @media (max-width: 880px) {
+      nav { display: none; }
+      .hero { min-height: auto; padding-top: 5rem; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .price-box { grid-template-columns: 1fr; }
+      .price { grid-row: 1; }
+    }
+
+    @media (max-width: 600px) {
+      .section { padding: 4rem 0; }
+      .header-inner { min-height: 60px; }
+      h1 { font-size: clamp(2.7rem, 15vw, 4.1rem); }
+      .header-tools { gap: 0.6rem; }
+      .cards, .shot-grid { grid-template-columns: 1fr; }
+      .card { min-height: 0; }
+      .card-number { margin-bottom: 1.25rem; }
+      .footer-inner { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="ytninza home">
+        <img src="./assets/ytninza-icon.png" width="128" height="128" alt="">
+        <span>ytninza</span>
+      </a>
+      <div class="header-tools">
+        <nav aria-label="Primary navigation">
+          <a href="#features">Features</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#terms">Terms</a>
+          <a href="#copyright">Copyright</a>
+        </nav>
+        <select class="language-select" id="languageSelect" aria-label="Language">
+          <option value="en">English</option>
+          <option value="ko">한국어</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section hero" id="top">
+      <div>
+        <p class="eyebrow">YouTube downloads for authorized offline use</p>
+        <h1>Save the videos you are allowed to keep.</h1>
+        <p class="hero-copy">ytninza is a free desktop app for downloading YouTube channels, playlists, individual videos, and audio in a format that is easy to organize offline.</p>
+        <div class="platforms" aria-label="Supported platforms">
+          <span class="pill">macOS — Apple Silicon</span>
+          <span class="pill">macOS — Intel</span>
+          <span class="pill">Windows 10/11 — 64-bit</span>
+        </div>
+        <div class="actions">
+          <a class="button" href="https://github.com/sunpark20/YT-Chita/releases/latest" target="_blank" rel="noopener noreferrer">Download free →</a>
+          <span class="free-note">No subscription or payment required</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-heading">
+        <p class="eyebrow">What it does</p>
+        <h2>From a single video to a full channel.</h2>
+        <p>Paste a YouTube URL or channel handle, review the results, choose a quality, and save the selected content to your computer.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="card-number">01</span>
+          <h3>Channels</h3>
+          <p>Analyze a channel and select the videos you want to save, including large channel libraries.</p>
+        </article>
+        <article class="card">
+          <span class="card-number">02</span>
+          <h3>Playlists</h3>
+          <p>Download one playlist or browse all public playlists from a channel.</p>
+        </article>
+        <article class="card">
+          <span class="card-number">03</span>
+          <h3>Video and audio</h3>
+          <p>Choose 360p, 720p, 1080p, best available quality, or save an audio track as M4A when available.</p>
+        </article>
+        <article class="card">
+          <span class="card-number">04</span>
+          <h3>Offline organization</h3>
+          <p>Files are named by upload date and title so downloaded series remain easy to sort and watch in order.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="screenshots" id="screenshots">
+      <div class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Inside the app</p>
+          <h2>A focused desktop workflow.</h2>
+          <p>Analyze, select, and download from one compact interface.</p>
+        </div>
+        <div class="shot-grid">
+          <figure>
+            <img src="./assets/app-library.webp" width="1100" height="1718" loading="lazy" alt="ytninza showing a YouTube channel analysis with selectable videos and quality controls">
+            <figcaption>Review channel results and select the videos to download.</figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/app-guide.webp" width="1100" height="1718" loading="lazy" alt="ytninza help panel explaining supported YouTube channel and playlist links">
+            <figcaption>Built-in guidance for channel handles, channel playlists, and individual playlist links.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="price-box">
+        <div>
+          <p class="eyebrow">Current pricing</p>
+          <h2>Free to download and use.</h2>
+          <p>ytninza currently has no subscription, paid plan, or in-app purchase. A personal YouTube Data API key is optional; the app can also use its yt-dlp fallback without one.</p>
+        </div>
+        <div class="price" aria-label="Free">$0</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="responsible">
+        <p class="eyebrow">Responsible use</p>
+        <h2>Permission comes first.</h2>
+        <p class="lead">Users may only save content they own or have permission to download. ytninza does not bypass DRM, paywalls, or access restrictions.</p>
+        <p>This statement does not override or resolve obligations under YouTube’s Terms of Service or any other platform rules. You are responsible for confirming that your use complies with applicable laws, licenses, and service terms.</p>
+      </div>
+    </section>
+
+    <section class="section" id="policies" aria-label="Policies">
+      <article class="legal" id="privacy">
+        <h2>Privacy Policy</h2>
+        <p class="effective">Effective date: July 13, 2026</p>
+
+        <h3>1. Website data</h3>
+        <p>This landing page does not use analytics, advertising trackers, account registration, contact forms, or first-party cookies. To remember a manual language choice, it stores one local preference named <code>ytninza-language</code> in browser storage. The site is hosted by GitHub Pages, so GitHub may process technical request data such as IP addresses and user-agent information under its own privacy terms.</p>
+
+        <h3>2. Data handled by the app</h3>
+        <ul>
+          <li><strong>Local settings:</strong> an optional YouTube Data API key, download-folder location, and window preferences are stored on your device. The API key is not bundled with public releases or sent to the operator, but it is supplied to Google’s YouTube Data API when you choose to use that API.</li>
+          <li><strong>Content requests:</strong> URLs, channel handles, and related public video metadata are processed through YouTube, Google APIs, or yt-dlp to provide analysis and downloads.</li>
+          <li><strong>Local files:</strong> downloaded media, filenames, and download history remain on your device in the folder you select.</li>
+          <li><strong>Runtime policy checks:</strong> the app periodically requests a signed availability policy from GitHub Pages. The request does not include a device identifier, YouTube URL, API key, or local file information. GitHub may process ordinary connection data such as an IP address and user-agent. If the policy cannot be reached or verified, the app continues with its built-in allow policy.</li>
+          <li><strong>Crash reports:</strong> when the app encounters a fatal error, it automatically sends a diagnostic report through Google Apps Script. A report can contain the app version, timestamp, operating-system and architecture details, Python/runtime details, error type and message, traceback, and the latest 50 log lines. Recent logs may contain YouTube URLs, channel or playlist names, video titles, and local file or folder paths. Google may also process connection information such as an IP address while transmitting the report.</li>
+        </ul>
+
+        <h3>3. Purpose, retention, and sharing</h3>
+        <p>Diagnostic information is used only to investigate crashes, maintain compatibility, and improve ytninza. It is retained only for as long as reasonably necessary for those purposes and is deleted when no longer needed. Information is not sold. It is disclosed only to the service providers required to operate the relevant feature, including GitHub, Google, YouTube, and Google Apps Script.</p>
+
+        <h3>4. Your choices</h3>
+        <p>You may use the app without entering a YouTube Data API key. You may delete local settings and downloaded files from your device. To ask about a diagnostic report or request deletion, email the operator with the approximate report date, app version, and error description so the report can be identified where possible.</p>
+
+        <h3>5. Contact</h3>
+        <p>Privacy inquiries: <a class="contact-link" href="mailto:coastguard2681@gmail.com">coastguard2681@gmail.com</a></p>
+      </article>
+
+      <article class="legal" id="terms">
+        <h2>Terms of Use</h2>
+        <p class="effective">Effective date: July 13, 2026</p>
+
+        <h3>1. Acceptance and permitted use</h3>
+        <p>By downloading or using ytninza, you agree to these terms. You may use the app only for lawful purposes and only with content you own or are authorized to download, save, convert, or access offline.</p>
+
+        <h3>2. Your responsibilities</h3>
+        <p>You are responsible for the URLs you submit, the files you create, and compliance with copyright law, licenses, YouTube’s Terms of Service, and the rules of any other service you access. Do not use ytninza to infringe rights, bypass restrictions, redistribute unauthorized copies, or interfere with a third-party service.</p>
+
+        <h3>3. Third-party services</h3>
+        <p>ytninza relies on third-party services and open-source software, including YouTube, Google APIs, yt-dlp, and FFmpeg. Their availability and behavior may change without notice. ytninza is not affiliated with, endorsed by, or sponsored by YouTube or Google.</p>
+
+        <h3>4. Availability and changes</h3>
+        <p>The app is currently provided free of charge and may be updated, changed, suspended, or discontinued. Features may stop working when third-party services change. No guarantee is made that every URL, format, operating system, or service will remain supported.</p>
+
+        <h3>5. Disclaimer and limitation</h3>
+        <p>ytninza is provided “as is” and “as available,” without warranties of uninterrupted operation, fitness for a particular purpose, or data preservation. To the maximum extent permitted by law, the operator is not liable for content loss, account restrictions, service interruptions, legal claims, or indirect damages arising from use of the app. Keep backups of important files.</p>
+
+        <h3>6. Contact</h3>
+        <p>Questions about these terms: <a class="contact-link" href="mailto:coastguard2681@gmail.com">coastguard2681@gmail.com</a></p>
+      </article>
+
+      <article class="legal" id="copyright">
+        <h2>Copyright Policy</h2>
+        <p class="effective">Effective date: July 13, 2026</p>
+
+        <h3>1. Authorized content only</h3>
+        <p>Users may only save content they own or have permission to download. ytninza is a local-purpose tool and does not grant any license to third-party videos, music, images, or metadata.</p>
+
+        <h3>2. No circumvention</h3>
+        <p>ytninza does not bypass DRM, paywalls, or access restrictions. It must not be used to defeat technological protection measures or obtain private, paid, members-only, or otherwise restricted content without authorization.</p>
+
+        <h3>3. No hosted media</h3>
+        <p>The operator does not host, index, or distribute downloaded media through this website. Downloads are requested by the user and written to the user’s own device.</p>
+
+        <h3>4. Copyright concerns</h3>
+        <p>If you believe the software or this website raises a specific copyright concern, email <a class="contact-link" href="mailto:coastguard2681@gmail.com">coastguard2681@gmail.com</a> with your identity, the work concerned, the relevant URL or software behavior, the basis of your rights, and a way to contact you. The operator will review sufficiently detailed reports and take appropriate action where necessary.</p>
+
+        <h3>5. Trademarks</h3>
+        <p>YouTube and Google are trademarks of their respective owners. Their names are used only to describe compatibility and are not evidence of sponsorship, approval, or affiliation.</p>
+      </article>
+
+      <article class="legal" id="contact">
+        <h2>Operator and Contact</h2>
+        <p><strong>Operator:</strong> NinjaTurtle — Independent Developer<br>
+          <strong>Email:</strong> <a class="contact-link" href="mailto:coastguard2681@gmail.com">coastguard2681@gmail.com</a><br>
+          <strong>Source and releases:</strong> <a class="contact-link" href="https://github.com/sunpark20/YT-Chita" target="_blank" rel="noopener noreferrer">github.com/sunpark20/YT-Chita</a></p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 NinjaTurtle. ytninza is an independent project.</span>
+      <div class="footer-links">
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+        <a href="#copyright">Copyright</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const translations = [
+        [".skip-link", ["본문으로 건너뛰기"]],
+        ["nav a", ["기능", "앱 화면", "개인정보", "이용약관", "저작권"]],
+        [".hero .eyebrow", ["허가받은 콘텐츠를 위한 YouTube 오프라인 저장"]],
+        [".hero h1", ["저장할 권리가 있는 영상을 보관하세요."]],
+        [".hero-copy", ["ytninza는 YouTube 채널, 재생목록, 개별 영상과 음원을 내려받아 오프라인에서 정리하기 쉽게 저장하는 무료 데스크톱 앱입니다."]],
+        [".button", ["무료 다운로드 →"]],
+        [".free-note", ["구독이나 결제 필요 없음"]],
+        ["#features .section-heading .eyebrow", ["주요 기능"]],
+        ["#features .section-heading h2", ["영상 하나부터 채널 전체까지."]],
+        ["#features .section-heading > p:not(.eyebrow)", ["YouTube URL이나 채널 핸들을 붙여넣고, 분석 결과를 확인한 뒤 화질과 저장할 콘텐츠를 선택하세요."]],
+        [".card h3", ["채널", "재생목록", "영상과 음원", "오프라인 정리"]],
+        [".card > p", [
+          "영상이 많은 채널도 분석한 뒤 원하는 영상만 선택해 저장할 수 있습니다.",
+          "재생목록 하나를 저장하거나 채널의 모든 공개 재생목록을 살펴볼 수 있습니다.",
+          "360p, 720p, 1080p, 최고 화질을 선택하거나 가능한 경우 음원을 M4A로 저장할 수 있습니다.",
+          "업로드 날짜와 제목으로 파일명을 만들어 시리즈를 순서대로 정리하고 보기 쉽습니다."
+        ]],
+        ["#screenshots .section-heading .eyebrow", ["앱 화면"]],
+        ["#screenshots .section-heading h2", ["필요한 기능에 집중한 데스크톱 앱."]],
+        ["#screenshots .section-heading > p:not(.eyebrow)", ["하나의 간결한 화면에서 분석하고, 선택하고, 다운로드합니다."]],
+        ["figcaption", [
+          "채널 분석 결과를 확인하고 다운로드할 영상을 선택합니다.",
+          "채널 핸들, 채널 재생목록, 개별 재생목록 링크 사용법을 앱에서 확인할 수 있습니다."
+        ]],
+        ["#pricing .eyebrow", ["현재 이용 정책"]],
+        ["#pricing h2", ["무료로 다운로드하고 사용할 수 있습니다."]],
+        ["#pricing .price-box p:not(.eyebrow)", ["현재 ytninza에는 구독, 유료 요금제 또는 앱 내 결제가 없습니다. 개인 YouTube Data API 키 입력은 선택 사항이며, 키가 없어도 yt-dlp 폴백을 사용할 수 있습니다."]],
+        [".responsible .eyebrow", ["책임 있는 이용"]],
+        [".responsible h2", ["먼저 권한을 확인하세요."]],
+        [".responsible .lead", ["사용자는 저작권을 보유하거나 다운로드 허가를 받은 콘텐츠만 저장할 수 있습니다. ytninza는 DRM, 유료 장벽 또는 접근 제한을 우회하지 않습니다."]],
+        [".responsible > p:last-child", ["이 안내는 YouTube 이용약관이나 다른 플랫폼 규칙에 따른 의무를 대신하거나 해결하지 않습니다. 사용자는 자신의 이용이 관련 법률, 라이선스 및 서비스 약관을 준수하는지 직접 확인해야 합니다."]],
+        ["#privacy > h2", ["개인정보처리방침"]],
+        ["#privacy > .effective", ["시행일: 2026년 7월 13일"]],
+        ["#privacy > h3", ["1. 웹사이트 데이터", "2. 앱에서 처리하는 데이터", "3. 이용 목적, 보관 및 공유", "4. 사용자의 선택", "5. 문의"]],
+        ["#privacy > p:not(.effective)", [
+          "이 랜딩페이지는 방문자 분석, 광고 추적기, 회원가입, 문의 양식 또는 자사 쿠키를 사용하지 않습니다. 사용자가 직접 선택한 언어를 기억하기 위해 브라우저 저장소에 <code>ytninza-language</code>라는 로컬 설정 하나를 저장합니다. 이 사이트는 GitHub Pages에서 호스팅되므로 GitHub는 자체 개인정보처리방침에 따라 IP 주소나 사용자 에이전트 같은 기술적 요청 정보를 처리할 수 있습니다.",
+          "진단 정보는 충돌 원인 조사, 호환성 유지 및 ytninza 개선 목적으로만 사용합니다. 해당 목적에 합리적으로 필요한 기간 동안만 보관하고 더 이상 필요하지 않으면 삭제합니다. 정보는 판매하지 않으며 GitHub, Google, YouTube 및 Google Apps Script 등 관련 기능 제공에 필요한 서비스 제공자에게만 전달됩니다.",
+          "YouTube Data API 키를 입력하지 않고도 앱을 사용할 수 있습니다. 기기에 저장된 설정과 다운로드 파일은 사용자가 직접 삭제할 수 있습니다. 진단 보고서 문의 또는 삭제 요청 시 가능한 범위에서 보고서를 식별할 수 있도록 대략적인 발생일, 앱 버전 및 오류 설명을 운영자에게 이메일로 보내주세요.",
+          "개인정보 문의: <a class=\"contact-link\" href=\"mailto:coastguard2681@gmail.com\">coastguard2681@gmail.com</a>"
+        ]],
+        ["#privacy li", [
+          "<strong>로컬 설정:</strong> 선택적으로 입력한 YouTube Data API 키, 다운로드 폴더 위치 및 창 설정은 사용자 기기에 저장됩니다. API 키는 공개 배포 앱에 포함되거나 운영자에게 전송되지 않지만, 사용자가 해당 API를 선택하면 Google의 YouTube Data API 요청에 사용됩니다.",
+          "<strong>콘텐츠 요청:</strong> URL, 채널 핸들 및 관련 공개 영상 메타데이터는 분석과 다운로드 제공을 위해 YouTube, Google API 또는 yt-dlp를 통해 처리됩니다.",
+          "<strong>로컬 파일:</strong> 다운로드한 미디어, 파일명 및 다운로드 기록은 사용자가 선택한 기기 내 폴더에 저장됩니다.",
+          "<strong>운영 정책 확인:</strong> 앱은 GitHub Pages에서 서명된 기능 가용성 정책을 주기적으로 요청합니다. 요청에는 기기 식별자, YouTube URL, API 키 또는 로컬 파일 정보가 포함되지 않습니다. GitHub는 IP 주소와 사용자 에이전트 같은 일반적인 연결 정보를 처리할 수 있습니다. 정책에 접속할 수 없거나 서명을 확인할 수 없으면 앱은 내장된 전체 허용 정책으로 계속 동작합니다.",
+          "<strong>충돌 보고서:</strong> 앱에 치명적인 오류가 발생하면 Google Apps Script를 통해 진단 보고서를 자동 전송합니다. 보고서에는 앱 버전, 발생 시각, 운영체제와 아키텍처, Python 및 런타임 정보, 오류 유형과 메시지, 트레이스백, 최근 로그 50줄이 포함될 수 있습니다. 최근 로그에는 YouTube URL, 채널·재생목록 이름, 영상 제목 및 로컬 파일·폴더 경로가 포함될 수 있습니다. 전송 과정에서 Google이 IP 주소 같은 연결 정보를 처리할 수도 있습니다."
+        ]],
+        ["#terms > h2", ["이용약관"]],
+        ["#terms > .effective", ["시행일: 2026년 7월 13일"]],
+        ["#terms > h3", ["1. 약관 동의 및 허용된 이용", "2. 사용자의 책임", "3. 제3자 서비스", "4. 제공 및 변경", "5. 면책 및 책임 제한", "6. 문의"]],
+        ["#terms > p:not(.effective)", [
+          "ytninza를 다운로드하거나 사용하면 본 약관에 동의하는 것으로 봅니다. 사용자는 합법적인 목적으로만 앱을 사용해야 하며, 자신이 소유하거나 다운로드·저장·변환 또는 오프라인 접근 권한을 받은 콘텐츠에만 사용할 수 있습니다.",
+          "사용자는 자신이 입력한 URL과 생성한 파일에 대해 책임을 지며, 저작권법, 라이선스, YouTube 이용약관 및 이용하는 다른 서비스의 규칙을 준수해야 합니다. 권리를 침해하거나, 제한을 우회하거나, 허가받지 않은 복제물을 재배포하거나, 제3자 서비스를 방해하는 데 ytninza를 사용해서는 안 됩니다.",
+          "ytninza는 YouTube, Google API, yt-dlp 및 FFmpeg를 포함한 제3자 서비스와 오픈소스 소프트웨어를 사용합니다. 이러한 서비스의 제공 여부와 동작은 예고 없이 바뀔 수 있습니다. ytninza는 YouTube 또는 Google과 제휴하거나 이들의 승인·후원을 받은 제품이 아닙니다.",
+          "앱은 현재 무료로 제공되며 업데이트, 변경, 일시 중단 또는 종료될 수 있습니다. 제3자 서비스가 변경되면 일부 기능이 작동하지 않을 수 있습니다. 모든 URL, 형식, 운영체제 또는 서비스를 계속 지원한다고 보장하지 않습니다.",
+          "ytninza는 중단 없는 작동, 특정 목적 적합성 또는 데이터 보존에 대한 보증 없이 ‘있는 그대로’, ‘제공 가능한 상태로’ 제공됩니다. 법이 허용하는 최대 범위에서 운영자는 앱 사용으로 인한 콘텐츠 손실, 계정 제한, 서비스 중단, 법적 청구 또는 간접 손해에 책임지지 않습니다. 중요한 파일은 별도로 백업하세요.",
+          "이용약관 문의: <a class=\"contact-link\" href=\"mailto:coastguard2681@gmail.com\">coastguard2681@gmail.com</a>"
+        ]],
+        ["#copyright > h2", ["저작권 정책"]],
+        ["#copyright > .effective", ["시행일: 2026년 7월 13일"]],
+        ["#copyright > h3", ["1. 허가받은 콘텐츠만 이용", "2. 우회 기능 없음", "3. 미디어를 호스팅하지 않음", "4. 저작권 관련 신고", "5. 상표"]],
+        ["#copyright > p:not(.effective)", [
+          "사용자는 저작권을 보유하거나 다운로드 허가를 받은 콘텐츠만 저장할 수 있습니다. ytninza는 로컬에서 사용하는 도구이며 제3자의 영상, 음악, 이미지 또는 메타데이터에 대한 어떠한 라이선스도 부여하지 않습니다.",
+          "ytninza는 DRM, 유료 장벽 또는 접근 제한을 우회하지 않습니다. 기술적 보호조치를 무력화하거나 비공개, 유료, 회원 전용 또는 그 밖의 제한된 콘텐츠를 허가 없이 얻는 데 사용해서는 안 됩니다.",
+          "운영자는 이 웹사이트를 통해 다운로드 미디어를 호스팅, 색인 또는 배포하지 않습니다. 다운로드는 사용자가 요청하며 사용자의 기기에 저장됩니다.",
+          "소프트웨어 또는 이 웹사이트에 구체적인 저작권 문제가 있다고 판단되면 신원, 관련 저작물, 관련 URL 또는 앱 동작, 권리의 근거 및 연락 방법을 <a class=\"contact-link\" href=\"mailto:coastguard2681@gmail.com\">coastguard2681@gmail.com</a>으로 보내주세요. 운영자는 충분한 정보가 포함된 신고를 검토하고 필요한 경우 적절한 조치를 취합니다.",
+          "YouTube와 Google은 각 소유자의 상표입니다. 해당 명칭은 호환성을 설명하기 위해서만 사용되며 후원, 승인 또는 제휴를 의미하지 않습니다."
+        ]],
+        ["#contact > h2", ["운영자 및 문의"]],
+        ["#contact > p", ["<strong>운영자:</strong> NinjaTurtle — 개인 개발자<br><strong>이메일:</strong> <a class=\"contact-link\" href=\"mailto:coastguard2681@gmail.com\">coastguard2681@gmail.com</a><br><strong>소스 및 배포:</strong> <a class=\"contact-link\" href=\"https://github.com/sunpark20/YT-Chita\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/sunpark20/YT-Chita</a>"]],
+        ["footer .footer-inner > span", ["© 2026 NinjaTurtle. ytninza는 독립 프로젝트입니다."]],
+        [".footer-links a", ["개인정보", "이용약관", "저작권", "문의"]]
+      ];
+
+      const originalHtml = new WeakMap();
+      for (const [selector, koreanValues] of translations) {
+        const elements = [...document.querySelectorAll(selector)];
+        if (elements.length !== koreanValues.length) {
+          console.warn(`Translation count mismatch for ${selector}`);
+        }
+        elements.forEach((element) => originalHtml.set(element, element.innerHTML));
+      }
+
+      const metadata = {
+        en: {
+          title: "ytninza — YouTube downloads for offline use",
+          description: "ytninza is a free desktop app for downloading YouTube channels, playlists, individual videos, and audio for authorized offline use.",
+          ogTitle: "ytninza — YouTube downloads for offline use",
+          ogDescription: "Download authorized YouTube channels, playlists, individual videos, and audio on macOS and Windows."
+        },
+        ko: {
+          title: "ytninza — 허가받은 YouTube 콘텐츠 오프라인 저장",
+          description: "ytninza는 허가받은 YouTube 채널, 재생목록, 개별 영상과 음원을 macOS 및 Windows에 저장하는 무료 데스크톱 앱입니다.",
+          ogTitle: "ytninza — YouTube 콘텐츠 오프라인 저장",
+          ogDescription: "허가받은 YouTube 채널, 재생목록, 개별 영상과 음원을 macOS와 Windows에 저장하세요."
+        }
+      };
+
+      function storedLanguage() {
+        try { return localStorage.getItem("ytninza-language"); }
+        catch { return null; }
+      }
+
+      function initialLanguage() {
+        const query = new URLSearchParams(location.search).get("lang");
+        if (query === "en" || query === "ko") return query;
+        const saved = storedLanguage();
+        if (saved === "en" || saved === "ko") return saved;
+        const browserLanguage = (navigator.languages?.[0] || navigator.language || "en").toLowerCase();
+        return browserLanguage.startsWith("ko") ? "ko" : "en";
+      }
+
+      function applyLanguage(language, remember = false) {
+        const lang = language === "ko" ? "ko" : "en";
+        for (const [selector, koreanValues] of translations) {
+          [...document.querySelectorAll(selector)].forEach((element, index) => {
+            element.innerHTML = lang === "ko" ? koreanValues[index] : originalHtml.get(element);
+          });
+        }
+
+        const copy = metadata[lang];
+        document.documentElement.lang = lang;
+        document.title = copy.title;
+        document.querySelector('meta[name="description"]').content = copy.description;
+        document.querySelector('meta[property="og:title"]').content = copy.ogTitle;
+        document.querySelector('meta[property="og:description"]').content = copy.ogDescription;
+        document.querySelector(".brand").setAttribute("aria-label", lang === "ko" ? "ytninza 홈" : "ytninza home");
+        document.querySelector("nav").setAttribute("aria-label", lang === "ko" ? "주요 탐색" : "Primary navigation");
+        document.querySelector(".platforms").setAttribute("aria-label", lang === "ko" ? "지원 플랫폼" : "Supported platforms");
+        document.querySelector("#pricing .price").setAttribute("aria-label", lang === "ko" ? "무료" : "Free");
+        document.querySelector("#policies").setAttribute("aria-label", lang === "ko" ? "정책" : "Policies");
+        document.querySelector("#languageSelect").setAttribute("aria-label", lang === "ko" ? "언어" : "Language");
+        document.querySelector("#languageSelect").value = lang;
+
+        const images = document.querySelectorAll(".shot-grid img");
+        images[0].alt = lang === "ko"
+          ? "화질 선택과 영상 목록이 표시된 ytninza YouTube 채널 분석 화면"
+          : "ytninza showing a YouTube channel analysis with selectable videos and quality controls";
+        images[1].alt = lang === "ko"
+          ? "지원하는 YouTube 채널 및 재생목록 링크를 설명하는 ytninza 도움말 화면"
+          : "ytninza help panel explaining supported YouTube channel and playlist links";
+
+        if (remember) {
+          try { localStorage.setItem("ytninza-language", lang); }
+          catch { /* The selection still works for this page view. */ }
+          try {
+            const url = new URL(location.href);
+            url.searchParams.set("lang", lang);
+            history.replaceState(null, "", url);
+          } catch { /* URL updates are optional. */ }
+        }
+      }
+
+      const languageSelect = document.querySelector("#languageSelect");
+      applyLanguage(initialLanguage());
+      languageSelect.addEventListener("change", (event) => applyLanguage(event.target.value, true));
+    })();
+  </script>
+</body>
+</html>
