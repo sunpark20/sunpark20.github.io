@@ -436,17 +436,17 @@
           <li><strong>Content requests:</strong> URLs, channel handles, and related public video metadata are processed through YouTube, Google APIs, or yt-dlp to provide analysis and downloads.</li>
           <li><strong>Local files:</strong> downloaded media, filenames, and download history remain on your device in the folder you select.</li>
           <li><strong>Runtime policy checks:</strong> the app periodically requests a signed availability policy from GitHub Pages. The request does not include a device identifier, YouTube URL, API key, or local file information. GitHub may process ordinary connection data such as an IP address and user-agent. If the policy cannot be reached or verified, the app continues with its built-in allow policy.</li>
-          <li><strong>Crash reports:</strong> when the app encounters a fatal error, it automatically sends a diagnostic report through Google Apps Script. A report can contain the app version, timestamp, operating-system and architecture details, Python/runtime details, error type and message, traceback, and the latest 50 log lines. Recent logs may contain YouTube URLs, channel or playlist names, video titles, and local file or folder paths. Google may also process connection information such as an IP address while transmitting the report.</li>
+          <li><strong>Bug reports:</strong> only when you choose the in-app GitHub report action, the app opens a public issue form with its version, build, operating system, general device type, and an optional safe diagnostic value. It does not automatically send crash reports, raw logs, local paths, or personal information.</li>
         </ul>
 
         <h3>3. Purpose, retention, and sharing</h3>
-        <p>Diagnostic information is used only to investigate crashes, maintain compatibility, and improve ytninza. It is retained only for as long as reasonably necessary for those purposes and is deleted when no longer needed. Information is not sold. It is disclosed only to the service providers required to operate the relevant feature, including GitHub, Google, YouTube, and Google Apps Script.</p>
+        <p>Information you voluntarily post in a public GitHub issue is used only to investigate reported problems and maintain compatibility. Do not include personal information, raw logs, or local paths. Information is not sold. GitHub may process ordinary account and connection data under its own privacy terms.</p>
 
         <h3>4. Your choices</h3>
-        <p>You may use the app without entering a YouTube Data API key. You may delete local settings and downloaded files from your device. To ask about a diagnostic report or request deletion, email the operator with the approximate report date, app version, and error description so the report can be identified where possible.</p>
+        <p>You may use the app without entering a YouTube Data API key. You may delete local settings and downloaded files from your device. You control information you post in a public issue and should remove it if it is no longer needed.</p>
 
         <h3>5. Contact</h3>
-        <p>Privacy inquiries: <a class="contact-link" href="mailto:coastguard2681@gmail.com">coastguard2681@gmail.com</a></p>
+        <p>Privacy inquiries: <a class="contact-link" href="https://github.com/sunpark20/errorreport/issues" target="_blank" rel="noopener noreferrer">public issue tracker</a></p>
       </article>
 
       <article class="legal" id="terms">
@@ -469,7 +469,7 @@
         <p>ytninza is provided “as is” and “as available,” without warranties of uninterrupted operation, fitness for a particular purpose, or data preservation. To the maximum extent permitted by law, the operator is not liable for content loss, account restrictions, service interruptions, legal claims, or indirect damages arising from use of the app. Keep backups of important files.</p>
 
         <h3>6. Contact</h3>
-        <p>Questions about these terms: <a class="contact-link" href="mailto:coastguard2681@gmail.com">coastguard2681@gmail.com</a></p>
+        <p>Questions about these terms: <a class="contact-link" href="https://github.com/sunpark20/errorreport/issues" target="_blank" rel="noopener noreferrer">public issue tracker</a></p>
       </article>
 
       <article class="legal" id="copyright">
@@ -486,7 +486,7 @@
         <p>The operator does not host, index, or distribute downloaded media through this website. Downloads are requested by the user and written to the user’s own device.</p>
 
         <h3>4. Copyright concerns</h3>
-        <p>If you believe the software or this website raises a specific copyright concern, email <a class="contact-link" href="mailto:coastguard2681@gmail.com">coastguard2681@gmail.com</a> with your identity, the work concerned, the relevant URL or software behavior, the basis of your rights, and a way to contact you. The operator will review sufficiently detailed reports and take appropriate action where necessary.</p>
+        <p>If you believe the software or this website raises a specific copyright concern, open a non-sensitive summary in the <a class="contact-link" href="https://github.com/sunpark20/errorreport/issues" target="_blank" rel="noopener noreferrer">public issue tracker</a>. Do not post identity, contact details, or other personal information. The operator will review sufficiently detailed reports and take appropriate action where necessary.</p>
 
         <h3>5. Trademarks</h3>
         <p>YouTube and Google are trademarks of their respective owners. Their names are used only to describe compatibility and are not evidence of sponsorship, approval, or affiliation.</p>
@@ -495,7 +495,7 @@
       <article class="legal" id="contact">
         <h2>Operator and Contact</h2>
         <p><strong>Operator:</strong> NinjaTurtle — Independent Developer<br>
-          <strong>Email:</strong> <a class="contact-link" href="mailto:coastguard2681@gmail.com">coastguard2681@gmail.com</a><br>
+          <strong>Public issue tracker:</strong> <a class="contact-link" href="https://github.com/sunpark20/errorreport/issues" target="_blank" rel="noopener noreferrer">github.com/sunpark20/errorreport/issues</a><br>
           <strong>Source and releases:</strong> <a class="contact-link" href="https://github.com/sunpark20/YT-Chita" target="_blank" rel="noopener noreferrer">github.com/sunpark20/YT-Chita</a></p>
       </article>
     </section>
@@ -551,16 +551,16 @@
         ["#privacy > h3", ["1. 웹사이트 데이터", "2. 앱에서 처리하는 데이터", "3. 이용 목적, 보관 및 공유", "4. 사용자의 선택", "5. 문의"]],
         ["#privacy > p:not(.effective)", [
           "이 랜딩페이지는 방문자 분석, 광고 추적기, 회원가입, 문의 양식 또는 자사 쿠키를 사용하지 않습니다. 사용자가 직접 선택한 언어를 기억하기 위해 브라우저 저장소에 <code>ytninza-language</code>라는 로컬 설정 하나를 저장합니다. 이 사이트는 GitHub Pages에서 호스팅되므로 GitHub는 자체 개인정보처리방침에 따라 IP 주소나 사용자 에이전트 같은 기술적 요청 정보를 처리할 수 있습니다.",
-          "진단 정보는 충돌 원인 조사, 호환성 유지 및 ytninza 개선 목적으로만 사용합니다. 해당 목적에 합리적으로 필요한 기간 동안만 보관하고 더 이상 필요하지 않으면 삭제합니다. 정보는 판매하지 않으며 GitHub, Google, YouTube 및 Google Apps Script 등 관련 기능 제공에 필요한 서비스 제공자에게만 전달됩니다.",
-          "YouTube Data API 키를 입력하지 않고도 앱을 사용할 수 있습니다. 기기에 저장된 설정과 다운로드 파일은 사용자가 직접 삭제할 수 있습니다. 진단 보고서 문의 또는 삭제 요청 시 가능한 범위에서 보고서를 식별할 수 있도록 대략적인 발생일, 앱 버전 및 오류 설명을 운영자에게 이메일로 보내주세요.",
-          "개인정보 문의: <a class=\"contact-link\" href=\"mailto:coastguard2681@gmail.com\">coastguard2681@gmail.com</a>"
+          "사용자가 공개 GitHub 이슈에 직접 올린 정보는 신고한 문제 조사와 호환성 유지에만 사용합니다. 개인 정보, 원본 로그, 로컬 경로는 올리지 마세요. 정보는 판매하지 않으며 GitHub는 자체 개인정보처리방침에 따라 계정·연결 정보를 처리할 수 있습니다.",
+          "YouTube Data API 키를 입력하지 않고도 앱을 사용할 수 있습니다. 기기에 저장된 설정과 다운로드 파일은 사용자가 직접 삭제할 수 있습니다. 공개 이슈에 올린 정보는 사용자가 직접 관리하고 더 이상 필요하지 않으면 삭제할 수 있습니다.",
+          "개인정보 문의: <a class=\"contact-link\" href=\"https://github.com/sunpark20/errorreport/issues\" target=\"_blank\" rel=\"noopener noreferrer\">공개 이슈 트래커</a>"
         ]],
         ["#privacy li", [
           "<strong>로컬 설정:</strong> 선택적으로 입력한 YouTube Data API 키, 다운로드 폴더 위치 및 창 설정은 사용자 기기에 저장됩니다. API 키는 공개 배포 앱에 포함되거나 운영자에게 전송되지 않지만, 사용자가 해당 API를 선택하면 Google의 YouTube Data API 요청에 사용됩니다.",
           "<strong>콘텐츠 요청:</strong> URL, 채널 핸들 및 관련 공개 영상 메타데이터는 분석과 다운로드 제공을 위해 YouTube, Google API 또는 yt-dlp를 통해 처리됩니다.",
           "<strong>로컬 파일:</strong> 다운로드한 미디어, 파일명 및 다운로드 기록은 사용자가 선택한 기기 내 폴더에 저장됩니다.",
           "<strong>운영 정책 확인:</strong> 앱은 GitHub Pages에서 서명된 기능 가용성 정책을 주기적으로 요청합니다. 요청에는 기기 식별자, YouTube URL, API 키 또는 로컬 파일 정보가 포함되지 않습니다. GitHub는 IP 주소와 사용자 에이전트 같은 일반적인 연결 정보를 처리할 수 있습니다. 정책에 접속할 수 없거나 서명을 확인할 수 없으면 앱은 내장된 전체 허용 정책으로 계속 동작합니다.",
-          "<strong>충돌 보고서:</strong> 앱에 치명적인 오류가 발생하면 Google Apps Script를 통해 진단 보고서를 자동 전송합니다. 보고서에는 앱 버전, 발생 시각, 운영체제와 아키텍처, Python 및 런타임 정보, 오류 유형과 메시지, 트레이스백, 최근 로그 50줄이 포함될 수 있습니다. 최근 로그에는 YouTube URL, 채널·재생목록 이름, 영상 제목 및 로컬 파일·폴더 경로가 포함될 수 있습니다. 전송 과정에서 Google이 IP 주소 같은 연결 정보를 처리할 수도 있습니다."
+          "<strong>문제 신고:</strong> 사용자가 앱 안의 GitHub 신고를 선택할 때만 공개 이슈 폼을 엽니다. 앱은 버전, 빌드, 운영체제, 일반 기기 종류와 선택적인 안전 진단값만 채우며 충돌 보고서, 원본 로그, 로컬 경로, 개인 정보를 자동 전송하지 않습니다."
         ]],
         ["#terms > h2", ["이용약관"]],
         ["#terms > .effective", ["시행일: 2026년 7월 13일"]],
@@ -571,7 +571,7 @@
           "ytninza는 YouTube, Google API, yt-dlp 및 FFmpeg를 포함한 제3자 서비스와 오픈소스 소프트웨어를 사용합니다. 이러한 서비스의 제공 여부와 동작은 예고 없이 바뀔 수 있습니다. ytninza는 YouTube 또는 Google과 제휴하거나 이들의 승인·후원을 받은 제품이 아닙니다.",
           "앱은 현재 무료로 제공되며 업데이트, 변경, 일시 중단 또는 종료될 수 있습니다. 제3자 서비스가 변경되면 일부 기능이 작동하지 않을 수 있습니다. 모든 URL, 형식, 운영체제 또는 서비스를 계속 지원한다고 보장하지 않습니다.",
           "ytninza는 중단 없는 작동, 특정 목적 적합성 또는 데이터 보존에 대한 보증 없이 ‘있는 그대로’, ‘제공 가능한 상태로’ 제공됩니다. 법이 허용하는 최대 범위에서 운영자는 앱 사용으로 인한 콘텐츠 손실, 계정 제한, 서비스 중단, 법적 청구 또는 간접 손해에 책임지지 않습니다. 중요한 파일은 별도로 백업하세요.",
-          "이용약관 문의: <a class=\"contact-link\" href=\"mailto:coastguard2681@gmail.com\">coastguard2681@gmail.com</a>"
+          "이용약관 문의: <a class=\"contact-link\" href=\"https://github.com/sunpark20/errorreport/issues\" target=\"_blank\" rel=\"noopener noreferrer\">공개 이슈 트래커</a>"
         ]],
         ["#copyright > h2", ["저작권 정책"]],
         ["#copyright > .effective", ["시행일: 2026년 7월 13일"]],
@@ -580,11 +580,11 @@
           "사용자는 저작권을 보유하거나 다운로드 허가를 받은 콘텐츠만 저장할 수 있습니다. ytninza는 로컬에서 사용하는 도구이며 제3자의 영상, 음악, 이미지 또는 메타데이터에 대한 어떠한 라이선스도 부여하지 않습니다.",
           "ytninza는 DRM, 유료 장벽 또는 접근 제한을 우회하지 않습니다. 기술적 보호조치를 무력화하거나 비공개, 유료, 회원 전용 또는 그 밖의 제한된 콘텐츠를 허가 없이 얻는 데 사용해서는 안 됩니다.",
           "운영자는 이 웹사이트를 통해 다운로드 미디어를 호스팅, 색인 또는 배포하지 않습니다. 다운로드는 사용자가 요청하며 사용자의 기기에 저장됩니다.",
-          "소프트웨어 또는 이 웹사이트에 구체적인 저작권 문제가 있다고 판단되면 신원, 관련 저작물, 관련 URL 또는 앱 동작, 권리의 근거 및 연락 방법을 <a class=\"contact-link\" href=\"mailto:coastguard2681@gmail.com\">coastguard2681@gmail.com</a>으로 보내주세요. 운영자는 충분한 정보가 포함된 신고를 검토하고 필요한 경우 적절한 조치를 취합니다.",
+          "소프트웨어 또는 이 웹사이트에 구체적인 저작권 문제가 있다고 판단되면 <a class=\"contact-link\" href=\"https://github.com/sunpark20/errorreport/issues\" target=\"_blank\" rel=\"noopener noreferrer\">공개 이슈 트래커</a>에 민감정보를 뺀 요약을 올려주세요. 신원, 연락처 등 개인 정보는 올리지 마세요. 운영자는 충분한 정보가 포함된 신고를 검토하고 필요한 경우 적절한 조치를 취합니다.",
           "YouTube와 Google은 각 소유자의 상표입니다. 해당 명칭은 호환성을 설명하기 위해서만 사용되며 후원, 승인 또는 제휴를 의미하지 않습니다."
         ]],
         ["#contact > h2", ["운영자 및 문의"]],
-        ["#contact > p", ["<strong>운영자:</strong> NinjaTurtle — 개인 개발자<br><strong>이메일:</strong> <a class=\"contact-link\" href=\"mailto:coastguard2681@gmail.com\">coastguard2681@gmail.com</a><br><strong>소스 및 배포:</strong> <a class=\"contact-link\" href=\"https://github.com/sunpark20/YT-Chita\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/sunpark20/YT-Chita</a>"]],
+        ["#contact > p", ["<strong>운영자:</strong> NinjaTurtle — 개인 개발자<br><strong>공개 이슈 트래커:</strong> <a class=\"contact-link\" href=\"https://github.com/sunpark20/errorreport/issues\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/sunpark20/errorreport/issues</a><br><strong>소스 및 배포:</strong> <a class=\"contact-link\" href=\"https://github.com/sunpark20/YT-Chita\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/sunpark20/YT-Chita</a>"]],
         ["footer .footer-inner > span", ["© 2026 NinjaTurtle. ytninza는 독립 프로젝트입니다."]],
         [".footer-links a", ["개인정보", "이용약관", "저작권", "문의"]]
       ];
